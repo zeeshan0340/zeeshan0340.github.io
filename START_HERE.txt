@@ -1,0 +1,102 @@
+ZEESHAN HASSAN
+Computer Vision & Django Developer
+
+Open the portfolio
+------------------
+Extract the entire ZIP before you start. Choose one option.
+
+1. For a recruiter or a quick preview, double-click Zeeshan_Portfolio.html.
+   This single file includes the images, fonts, project details and PDF. Use a
+   regular browser with JavaScript enabled. External links need the internet.
+
+2. To run the Django site on Windows, double-click START_WINDOWS.cmd.
+   It uses an installed Python 3.10 or later. If no suitable Python is found,
+   it opens the offline HTML instead. On macOS or Linux, open a terminal in
+   this folder and run
+
+       sh start.sh
+
+3. To keep just the portable Django app, copy Zeeshan_Portfolio.pyz anywhere.
+   Open a terminal in the same folder. On Windows run
+
+       py -3 Zeeshan_Portfolio.pyz
+
+   On macOS or Linux run
+
+       python3 Zeeshan_Portfolio.pyz
+
+Django and its Python dependencies are included in the .pyz file. Keep the
+file beside the source directory when editing. No pip install, internet
+connection, Node installation, credentials, migrations or MySQL are required.
+The portable app uses an available local port and opens a browser. If the
+browser does not open, follow the local address printed in the terminal.
+Leave the terminal open while viewing. Press Ctrl+C to stop the app.
+To set the port or prevent automatic opening, add --port 8080 or --no-browser.
+The server is for local use. Nothing has been published or submitted.
+
+What to share
+-------------
+Use Zeeshan_Hassan_Resume.pdf for job applications. The HTML is an offline
+portfolio for browsers that allow local HTML. Do not send the launch scripts,
+.pyz file, build prompt or source to recruiters who only need the portfolio.
+No messages are sent by the application. Email links open the visitor's email
+app. The web pages contain Zeeshan's public email, city, portrait, profile
+links and project history. Phone, home address and raw CV are excluded.
+
+The project links come from Zeeshan's supplied CV. Current public access to
+the GitHub repositories and the school domain could not be verified. Confirm
+access before sending applications. The CV gives the SafeVision repository
+name with a final hyphen. All project diagrams are illustrations. The site does
+not run the trained melanoma or fire detection models. The Sobel demonstration
+runs on the bundled portrait inside the browser.
+
+Editing
+-------
+Open the extracted folder in your editor. Start with source/showcase/content.py
+for project text, tools, results and work history. For About, availability,
+education and the portrait slider, edit source/showcase/templates/home.html.
+Change styles and interactions in source/assets/site.css and site.js. Keep the
+path and filename when replacing source/assets/documents/Zeeshan_Hassan_Resume.pdf.
+Also replace the copy in this top folder if you use it for applications.
+Replace source/assets/portrait.png with another square portrait if needed.
+
+After saving edits, stop and restart the Windows launcher or start.sh.
+They read the editable source, using the portable archive for dependencies.
+To refresh the HTML in this folder, run one of the following commands.
+
+    py -3 source/export_html.py
+    python3 source/export_html.py
+
+To rebuild the portable app from the edited source, run the matching command.
+
+    py -3 rebuild.py
+    python3 rebuild.py
+
+Stop the server before rebuilding. The new archive keeps the original bundled
+libraries. Keep a backup if you want to preserve the previous copy.
+
+Checks and development
+----------------------
+The bundled app supports a local check without opening a port.
+
+    python3 Zeeshan_Portfolio.pyz --check
+
+To work with a standalone Django checkout, use a virtual environment and
+install source/requirements.txt. Then run the following in the source folder.
+
+    python manage.py check
+    python manage.py test showcase
+    python manage.py runserver
+
+The production WSGI entry point is portfolio.wsgi:application. Any future
+deployment should use a production WSGI host, a unique DJANGO_SECRET_KEY, a
+comma-separated PORTFOLIO_HOSTS value, TLS and a review of the public content.
+The included local launcher always binds to the computer's loopback interface.
+
+Source notes
+------------
+Django, asgiref, sqlparse and tzdata include their licence files inside
+Zeeshan_Portfolio.pyz, which is readable as a ZIP archive. Font licences are
+included under source/assets/fonts. The project diagrams are custom SVGs.
+Zeeshan_Portfolio_Prompt.md is a reusable brief for redesigning the site.
+
