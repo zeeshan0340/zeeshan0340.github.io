@@ -1,0 +1,92 @@
+"""Edit Zeeshan's public information here. Keep the PDF in assets/documents current."""
+PERSON = {
+    "name": "Zeeshan Hassan",
+    "role": "Computer Vision & Django Developer",
+    "location": "Mardan, Pakistan",
+    "email": "hassanzeeshan280@gmail.com",
+    "github": "https://github.com/zeeshan0340/",
+    "linkedin": "https://www.linkedin.com/in/zeeshan1269/",
+    "intro": "I train deep learning models to classify images and detect objects in video. I also build and deploy web applications with Python, Django and MySQL.",
+}
+FILTERS = (("all", "All projects"), ("vision", "Computer vision"), ("web", "Web development"))
+PROJECTS = [
+    {
+        "slug": "melanoma-classifier",
+        "title": "Melanoma image classifier",
+        "field": "Medical imaging & web",
+        "category": "vision web",
+        "short": "I compared eight neural network architectures and built a Django app to run the selected model on uploaded skin images.",
+        "overview": "I wanted to compare how well different neural networks could distinguish melanoma from other skin lesions, then make the selected model usable through a web form.",
+        "period": "Jun – Dec 2024",
+        "scope": "Image classification and web development",
+        "art": "melanoma",
+        "art_alt": "Illustration of a skin image passing through successive feature maps.",
+        "tags": ["DenseNet121", "Django", "MySQL"],
+        "tools": ["Python", "Deep learning", "Transfer learning", "DenseNet121", "Django", "MySQL"],
+        "stats": [("18,807", "Images in the dataset"), ("8", "Architectures compared"), ("91.3%", "Validation accuracy")],
+        "sections": [
+            ("Preparing the images", "I worked with 18,807 dermoscopic images. The task was binary classification. Each image belonged to one of two groups, melanoma or non-melanoma. I prepared the images for training and used transfer learning to adapt existing networks to the task."),
+            ("Choosing the model", "I compared a baseline CNN with VGG16, VGG19, DenseNet121, MobileNetV2, ResNet50, ResNet101 and InceptionV3. I selected DenseNet121, which achieved 91.3% accuracy on the validation set in my experiment."),
+            ("Building the web application", "I built the submission and prediction workflow with Django and MySQL. A user could submit an image through the web interface and view the model’s prediction without opening a training notebook."),
+        ],
+        "note": "This was a university project. The reported number is a validation result. Clinical performance has not been established.",
+        "url": "https://github.com/zeeshan0340/Melanoma-Skin-Cancer-detection-system-using-deep-learning", "link": "View code on GitHub",
+    },
+    {
+        "slug": "safevision",
+        "title": "KPK SafeVision",
+        "field": "Object detection",
+        "category": "vision",
+        "short": "I trained a YOLO11 detector to locate fire and smoke in still images, recorded video and live webcam feeds.",
+        "overview": "A single frame can contain both flames and smoke. I used object detection to show where each appeared, then built ways to test the detector on files and a webcam.",
+        "period": "Jan – Feb 2026",
+        "scope": "Data preparation, training and evaluation",
+        "art": "safevision",
+        "art_alt": "Illustration of separate detection boxes around flames and smoke in a forest.",
+        "tags": ["Python", "YOLO11", "D-Fire"],
+        "tools": ["Python", "Ultralytics YOLO11", "Object detection", "D-Fire", "Video processing"],
+        "stats": [("0.749", "Precision"), ("0.673", "Recall"), ("0.749", "mAP@50")],
+        "sections": [
+            ("Training on D-Fire", "I prepared the D-Fire dataset for YOLO11 training and evaluation. It contains 21,527 images. I used a 30-epoch run to measure how well the detector could locate fire and smoke."),
+            ("Reading the results", "The run returned 0.749 precision, 0.673 recall and 0.749 mAP@50. The lower recall makes missed detections an important area to investigate. Reviewing missed objects alongside false alarms would help guide the next model iteration."),
+            ("Testing three inputs", "I added support for individual images, recorded videos and webcam feeds. This let me inspect where the detector placed boxes on a single image and how those boxes changed from frame to frame."),
+        ],
+        "note": "These metrics describe one training experiment. The illustration shows the detection task. It is not a field evaluation.",
+        "url": "https://github.com/zeeshan0340/Fire-and-Smoke-Detection-System-", "link": "View code on GitHub",
+    },
+    {
+        "slug": "school-management",
+        "title": "School management system",
+        "field": "Full-stack development",
+        "category": "web",
+        "short": "I built and deployed a school platform for admissions, fees, attendance and exam results, with separate access for four user roles.",
+        "overview": "A school needs to keep enrolment, attendance, fees and marks connected while controlling who can see each record. I built that workflow in Django and deployed it on an Ubuntu server.",
+        "period": "Jul – Sep 2025",
+        "scope": "Full-stack development and deployment",
+        "art": "school",
+        "art_alt": "Illustrative school dashboard with a bar chart and summary panels.",
+        "tags": ["Django", "MySQL", "Ubuntu"],
+        "tools": ["Python", "Django", "MySQL", "HTML", "CSS", "JavaScript", "Ubuntu", "Apache", "mod_wsgi"],
+        "stats": [("4", "User roles"), ("PDF", "Marks certificates"), ("Ubuntu", "Production VPS")],
+        "sections": [
+            ("Connecting school records", "I developed modules for admissions, enrolment, fee management, attendance and assignments. I implemented authentication and role-based access for administrators, teachers, parents and students."),
+            ("From marks to a certificate", "I built the examination workflow to process marks, track academic performance and publish results online. The system also generates detailed marks certificates and PDF reports from examination records."),
+            ("Running the platform", "I deployed Django on a Hostinger Ubuntu VPS. I configured Apache and mod_wsgi, set up static files and MySQL connectivity, and handled updates, maintenance and troubleshooting after deployment."),
+        ],
+        "note": "The dashboard illustration uses sample information. No student records are included in this portfolio.",
+        "url": "https://suffahikrampur.online/", "link": "School website",
+    },
+]
+SKILLS = [
+    ("scan", "Computer vision", "Image classification, object detection, image processing and augmentation.", ["OpenCV", "Ultralytics YOLO", "CVAT", "LabelMe"]),
+    ("network", "Machine learning & deep learning", "CNNs, transfer learning, data preparation, model training and evaluation.", ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "NumPy", "pandas", "Matplotlib"]),
+    ("code", "Web development", "Django backends, database design, role-based access, result processing and PDF reports.", ["Python", "Django", "MySQL", "SQL", "HTML", "CSS", "JavaScript"]),
+    ("server", "Deployment & tools", "VPS deployment, web server configuration, static files, maintenance and debugging.", ["Ubuntu", "Apache", "mod_wsgi", "Hostinger VPS", "GitHub", "VS Code", "Jupyter", "Google Colab"]),
+]
+JOBS = [
+    ("Sep – Oct 2026", "Machine Learning Intern", "Arch Technologies", "Completed an eight-week internship and training programme, with hands-on practice in data preprocessing and model training."),
+    ("Sep 2025 – May 2026", "Visiting Lecturer in Computer Science", "Government Degree College Lundkhwar, Mardan", "Taught undergraduate computer science classes and practical sessions. Prepared assessments, reviewed programming assignments and helped students work through software projects."),
+    ("Aug 2023 – Mar 2025", "ICT & Programming Instructor", "National College of Science and Technology, Lundkhwar", "Taught Python, web development and ICT in practical classes. Guided students through coding exercises and software projects."),
+    ("Sep 2023 – Mar 2025", "Administrative Assistant", "National College of Science and Technology, Lundkhwar", "Managed records and institutional documentation alongside my teaching responsibilities."),
+]
+

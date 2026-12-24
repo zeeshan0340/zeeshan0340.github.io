@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% block title %}{{ person.name }} | {{ person.role }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Zeeshan Hassan’s Python portfolio. Explore his computer vision and deep learning projects, production Django applications, technical skills and experience.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <script src="/assets/site.js?v=2" defer></script>
+</head>
+<body id="top">
+  {% include "includes/icons.html" %}
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="container topbar">
+      <a class="brand" href="/" aria-label="Zeeshan Hassan home"><img src="/assets/logo.svg" width="53" height="33" alt="ZH"></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#about">About</a>
+      </nav>
+      <div class="actions">
+        <a href="#contact" class="button dark">{% include "includes/icon.html" with icon="mail" %}Get in touch</a>
+        <button class="toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation" hidden>{% include 'includes/icon.html' with icon='menu' %}{% include 'includes/icon.html' with icon='close' %}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">{% block main %}{% endblock %}</main>
+  <footer id="contact">
+    <div class="container">
+      <div class="outro">
+        <div><h2>Get in touch<span>.</span></h2><p>I’m interested in computer vision, deep learning and Python web development roles.</p></div>
+        <div class="links">
+          <div class="email">
+            <a href="mailto:{{ person.email }}">{% include "includes/icon.html" with icon="mail" %}{{ person.email }}</a>
+            <button class="copy" data-copy="{{ person.email }}" title="Copy email address" aria-label="Copy email address" hidden>{% include 'includes/icon.html' with icon='copy' %}</button>
+            <small role="status"></small>
+          </div>
+          {% include "includes/social.html" %}
+        </div>
+      </div>
+      <div class="foot"><span>{{ person.name }} · {{ person.location }}</span><a href="#top">Back to top</a></div>
+    </div>
+  </footer>
+</body>
+</html>

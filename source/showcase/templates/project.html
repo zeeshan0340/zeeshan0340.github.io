@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} | {{ person.name }}{% endblock %}
+{% block description %}{{ p.short }}{% endblock %}
+{% block main %}
+<article class="project">
+ <div class="container">
+  <nav class="crumb"><a href="/#projects" data-back>All projects</a><span>/</span>{{ p.field }}</nav>
+  <div class="feature">
+    <div>
+      <p class="date">{{ p.period }}</p>
+      <h1>{{ p.title }}<span>.</span></h1>
+      <p class="bio">{{ p.overview }}</p>
+      <div class="cta">
+       <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="button primary">{% if 'github.com' in p.url %}{% include 'includes/icon.html' with icon="github" %}{% else %}{% include 'includes/icon.html' with icon="view" %}{% endif %}{{ p.link }}</a>
+       <a class="button secondary" href="mailto:{{ person.email }}?subject={{ p.title|urlencode }}">{% include 'includes/icon.html' with icon="mail" %}Ask about this project</a>
+      </div>
+    </div>
+    <figure><img src="/assets/art/{{ p.art }}.svg" alt="{{ p.art_alt }}" width="720" height="430"><figcaption>Project illustration</figcaption></figure>
+  </div>
+  <dl class="stats">{% for number,desc in p.stats %}<div><dt>{{ desc }}</dt><dd>{{ number }}</dd></div>{% endfor %}</dl>
+  <div class="story">
+    <aside><h2>My contribution</h2><p>{{ p.scope }}</p><h2>Tools & methods</h2><ul class="tags">{% for tool in p.tools %}<li>{{ tool }}</li>{% endfor %}</ul></aside>
+    <div>{% for h,copy in p.sections %}<section><h2>{{ h }}</h2><p>{{ copy }}</p></section>{% endfor %}
+    <p class="caveat">{{ p.note }}</p></div>
+  </div>
+ </div>
+ <div class="related band"><div class="container"><h2>More projects<span>.</span></h2>
+    <div>{% for other in others %}<a href="{% url 'project' other.slug %}"><img src="/assets/art/{{ other.art }}.svg" alt="" width="104" height="62">{{ other.title }}</a>{% endfor %}</div>
+ </div></div>
+</article>
+{% endblock %}

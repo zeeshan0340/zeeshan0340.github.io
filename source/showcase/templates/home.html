@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="hero" aria-labelledby="name">
+ <div class="container split">
+  <div class="intro">
+    <div class="status"><span class="available"><i></i>Open to work</span><span class="location">{% include 'includes/icon.html' with icon="pin" %}{{ person.location }}</span></div>
+    <h1 id="name">{{ person.name }}<span>.</span></h1>
+    <p class="role">{{ person.role }}</p>
+    <p class="bio">{{ person.intro }}</p>
+    <div class="cta"><a class="button primary" href="#projects">{% include 'includes/icon.html' with icon="work" %}View projects</a>{% include "includes/resume.html" %}</div>
+    {% include "includes/social.html" %}
+  </div>
+  <figure class="portrait">
+   <div class="imageframe">
+    <div class="compare" style="--split:52%">
+      <img id="portrait" src="/assets/portrait.png" alt="Portrait of Zeeshan Hassan" width="250" height="250" fetchpriority="high">
+      <canvas width="500" height="500" aria-hidden="true" hidden></canvas>
+      <span class="seam" hidden>{% include 'includes/icon.html' with icon='slider' %}</span>
+      <input type="range" min="0" max="100" value="52" step="1" aria-label="Compare the original photo and Sobel edge detection" aria-describedby="filter-help" hidden>
+    </div>
+    <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+   </div>
+   <figcaption id="filter-help" hidden><strong>Sobel edge detection</strong><span>Drag to compare</span></figcaption>
+  </figure>
+ </div>
+</section>
+<section id="projects" aria-labelledby="work-heading" class="band">
+ <div class="container">
+   <div class="topline">
+    <h2 id="work-heading">Selected projects<span>.</span></h2>
+    <nav class="filters" aria-label="Filter projects">
+     {% for key,label in filters %}<a href="/?area={{ key }}#projects" data-filter="{{ key }}" aria-label="{{ label }}" aria-current="{% if area == key %}true{% else %}false{% endif %}"><span class="wide-filter">{{ label }}</span><span class="compact-filter" aria-hidden="true">{% if key == "web" %}Web apps{% elif key == "vision" %}Computer vision{% else %}All{% endif %}</span></a>{% endfor %}
+    </nav>
+   </div>
+   <p class="sr" aria-live="polite" id="counter">{{ visible_count }} projects shown</p>
+   <div class="cards">
+    {% for p in projects %}
+    <article class="card" data-category="{{ p.category }}"{% if area != 'all' and area not in p.category %} hidden{% endif %}>
+      <div class="visual"><img src="/assets/art/{{ p.art }}.svg" width="720" height="430" alt="{{ p.art_alt }}"></div>
+      <div class="inside">
+        <p class="field">{{ p.field }}</p>
+        <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
+        <p>{{ p.short }}</p>
+        <ul class="tags">{% for tag in p.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        <span class="read" aria-hidden="true">View project</span>
+      </div>
+    </article>
+    {% endfor %}
+   </div>
+ </div>
+</section>
+<section id="skills" aria-labelledby="skills-heading">
+ <div class="container">
+   <h2 id="skills-heading">Technical skills<span>.</span></h2>
+   <div class="skillset">
+   {% for icon, name, summary, tools in skills %}
+    <article class="skill">
+     <div class="skill-icon">{% include 'includes/icon.html' %}</div>
+     <h3>{{ name }}</h3>
+     <p>{{ summary }}</p>
+     <ul class="tags">{% for item in tools %}<li>{{ item }}</li>{% endfor %}</ul>
+    </article>
+   {% endfor %}
+   </div>
+ </div>
+</section>
+<section id="experience" aria-labelledby="experience-heading" class="band">
+ <div class="container aside">
+   <h2 id="experience-heading">Experience<span>.</span></h2>
+   <ol class="timeline">
+   {% for date, job, company, text in jobs %}
+     <li><p class="date">{{ date }}</p><h3>{{ job }}</h3><p class="company">{{ company }}</p><p>{{ text }}</p></li>
+   {% endfor %}
+   </ol>
+ </div>
+</section>
+<section id="about" aria-labelledby="about-heading">
+ <div class="container aside">
+  <h2 id="about-heading">About me<span>.</span></h2>
+  <div class="about">
+    <p>My melanoma project gave me two problems to solve. I had to choose a model for classifying skin images, then give someone a way to use it without running Python. That second problem led me to connect the classifier to a Django web app.</p>
+    <p>I enjoy both sides of that work. On the school platform, I followed the process from entering marks to generating a PDF certificate. In SafeVision, I moved from individual images to video and webcam input.</p>
+    <div class="education"><h3>BS in Computer Science</h3><p>Abdul Wali Khan University Mardan · 2025</p>
+    <p>Gold medalist · First in class · CGPA 3.56/4.00</p>
+    <p>HEEF merit scholarship recipient</p></div>
+    <p><b>Other programming languages</b> &nbsp; C and C++</p>
+    <p><b>Additional training</b> &nbsp; WordPress, DigiSkills (2021)</p>
+    <p><b>Languages</b> &nbsp; Pashto, Urdu and English</p>
+    {% include "includes/resume.html" %}
+  </div>
+ </div>
+</section>
+{% endblock %}
